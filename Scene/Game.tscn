@@ -1,8 +1,14 @@
 [gd_scene format=3 uid="uid://cvrv87epugs7b"]
 
 [ext_resource type="Script" uid="uid://d3wv58o7f4v7y" path="res://Script/game.gd" id="1_6igcf"]
+[ext_resource type="Texture2D" uid="uid://behy8lk5tsnvp" path="res://112395572-abstract-nature-marble-plastic-stony-mosaic-tiles-texture-background-with-gray-grout-cute-baby.jpg" id="2_u6khg"]
 
 [node name="Game" type="Node2D" unique_id=1505844060]
 script = ExtResource("1_6igcf")
+
+[node name="112395572AbstractNatureMarblePlasticStonyMosaicTilesTextureBackgroundWithGrayGroutCuteBaby" type="Sprite2D" parent="." unique_id=1442286240]
+position = Vector2(-4, 9.000008)
+scale = Vector2(1.7459522, 1.0361538)
+texture = ExtResource("2_u6khg")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=435147728]

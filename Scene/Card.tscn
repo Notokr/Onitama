@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://b16n6mqy2rfni"]
+
+[ext_resource type="Script" uid="uid://b4i4j17ixr1wt" path="res://Script/card.gd" id="1_kl8ss"]
+[ext_resource type="Script" uid="uid://dr37slws4ojcd" path="res://Script/board2d.gd" id="1_tdam3"]
+[ext_resource type="FontFile" uid="uid://25s3svqsmf6k" path="res://Ruritania.ttf" id="2_cl8pl"]
+
+[node name="Card" type="Node2D" unique_id=620903033]
+script = ExtResource("1_kl8ss")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=170587412]
+rotation = -1.5707964
+polygon = PackedVector2Array(-300, -300, 300, -300, 300, 600, -300, 600)
+
+[node name="Board2D" type="Node2D" parent="." unique_id=1639710418]
+unique_name_in_owner = true
+script = ExtResource("1_tdam3")
+size = 100.0
+metadata/_custom_type_script = "uid://dr37slws4ojcd"
+
+[node name="Titre" type="Label" parent="." unique_id=1141294798]
+unique_name_in_owner = true
+offset_left = 276.0
+offset_top = -230.0
+offset_right = 733.0
+offset_bottom = 50.0
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_cl8pl")
+theme_override_font_sizes/font_size = 48
+text = "Ceci est un nom de pièce"
+horizontal_alignment = 1
