@@ -8,24 +8,21 @@ func _ready() -> void:
 	
 	init_game();
 	
+	
 
 var turn: int = 2;
 
-#var board: Array[Array] = [[10,10,11,10,10],
-#						   [0,0,0,0,0],
-#						   [0,0,0,0,0],
-#						   [0,0,0,0,0],
-#						   [20,20,21,20,20]];
-var board: Array[Array] = [[0,0,0,0,0],
+var board: Array[Array] = [[20,20,21,20,20],
 						   [0,0,0,0,0],
-						   [0,0,11,0,0],
-						   [0,0,11,0,0],
-						   [0,0,0,0,0]];
-
+						   [0,0,0,0,0],
+						   [0,0,0,0,0],
+						   [10,10,11,10,10]];
 
 var move_stack : Array[Move] = [];
 
 var cards: Dictionary = {"player1": [], "player2": [], "discard": []};
+
+var last_used_card: MoveSet = null;
 
 func getMoveSets() -> Array[MoveSet]:
 	var _moveSets: Array[MoveSet] = [];
@@ -39,7 +36,7 @@ func init_game() -> void:
 	cards["player2"] = [moveSets.pop_front(),moveSets.pop_front()];
 	cards["discard"] = [moveSets.pop_front()];
 	
-	turn = randi_range(1,1);
+	turn = randi_range(1,2);
 	
 func select_card_and_piece(card: MoveSet, from_piece: Vector2i) -> Array[Array]:
 	var sign_direction: int = ((turn - 1) * 2) -1;
@@ -48,6 +45,7 @@ func select_card_and_piece(card: MoveSet, from_piece: Vector2i) -> Array[Array]:
 		moveset.append(_moveset * sign_direction);
 	
 	var _board: Array[Array] = board;
+	last_used_card = card;
 	for move in moveset:
 		var x = clamp(move.x + from_piece.x, -1, 5);
 		var y = clamp(move.y + from_piece.y, -1, 5);
@@ -60,16 +58,26 @@ func select_card_and_piece(card: MoveSet, from_piece: Vector2i) -> Array[Array]:
 	
 	return _board;
 	
-func move_piece(from_piece: Vector2i, to_piece: Vector2i) -> Array[Array]:
-	var move: Move = Move.new(from_piece, to_piece);
+func can_move_piece(from_piece: Vector2i, to_piece: Vector2i) -> bool:
+	var move: Move = Move.new(from_piece, to_piece, last_used_card);
+	
+	return move.is_legal(board);
+	
+func move_piece(from_piece: Vector2i, to_piece: Vector2i, ) -> Array[Array]:
+	var move: Move = Move.new(from_piece, to_piece, last_used_card);
+	
 	move.execute(board);
 	move_stack.append(move);
 	
+	cards["player" + str(turn)].remove(last_used_card);
+	cards["player" + str(turn)].append(cards["discard"].pop_front());
+	cards["discard"].append(last_used_card);
+	turn = 1 if turn == 2 else 2;
 	return board;
 	
 func undo_move() -> Array[Array]:
 	var move: Move = move_stack.pop_back();
 	move.undo(board);
 	
-	
+	return board;
 	

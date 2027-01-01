@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="MoveSet" load_steps=2 format=3 uid="uid://cxw4nqmpno0f2"]
+
+[ext_resource type="Script" uid="uid://brl067tw3nnkp" path="res://Scripts/MoveCard.gd" id="1_h02b3"]
+
+[resource]
+script = ExtResource("1_h02b3")
+name = ""
+moveset = Array[Vector2i]([])
+metadata/_custom_type_script = "uid://brl067tw3nnkp"
