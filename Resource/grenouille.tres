@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="MoveSet" format=3 uid="uid://6pk2wlat11gh"]
+
+[ext_resource type="Script" uid="uid://brl067tw3nnkp" path="res://Scripts/MoveCard.gd" id="1_vhjn2"]
+
+[resource]
+script = ExtResource("1_vhjn2")
+name = "Grenouille"
+moveset = Array[Vector2i]([Vector2i(-2, 0), Vector2i(-1, 1), Vector2i(1, -1)])
+metadata/_custom_type_script = "uid://brl067tw3nnkp"
